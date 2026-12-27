@@ -1,0 +1,44 @@
+[
+  {
+    "run_id": "R1",
+    "date": "2026-12-20T10:00:00",
+    "git_commit": "a1b2c3d",
+    "seed": "1",
+    "dataset": "NavHard@v2",
+    "metrics": {"success_rate": 0.72, "collision_rate": 0.18},
+    "config": {"lr": 0.001},
+    "owner": "alice",
+    "status": "ok"
+  },
+  {
+    "run_id": "R2",
+    "date": "2026-12-20",
+    "git_commit": "dirty",
+    "seed": "none",
+    "dataset": "NavHard",
+    "metrics": {"success_rate": 0.80},
+    "owner": "",
+    "status": "ok"
+  },
+  {
+    "run_id": "R2",
+    "date": "not-a-date",
+    "git_commit": "xyz",
+    "seed": "2",
+    "dataset": "NavHard@v2",
+    "metrics": {"success_rate": "high"},
+    "config": {"lr": 0.001},
+    "owner": "bob",
+    "status": "failed"
+  },
+  {
+    "date": "2026-12-21",
+    "git_commit": "b2c3d4e",
+    "seed": "3",
+    "dataset": "NavEasy@v1",
+    "metrics": {"success_rate": 0.75},
+    "config": {"lr": 0.002},
+    "owner": "carol",
+    "status": "ok"
+  }
+]

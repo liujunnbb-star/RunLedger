@@ -1,0 +1,4 @@
+interface:
+  display_name: "RunLedger"
+  short_description: "Audit experiment run provenance and build a ledger"
+  default_prompt: "Use $run-ledger to audit these experiment run records for missing commits, seeds, configs, dates, and metrics, and produce a traceable ledger."

@@ -1,0 +1,158 @@
+{
+  "summary": {
+    "runs": 4,
+    "errors": 3,
+    "warnings": 6,
+    "infos": 2,
+    "unique_commits": 4,
+    "unique_datasets": 3,
+    "failed_runs": 1
+  },
+  "runs": [
+    {
+      "run_id": "R1",
+      "date": "2026-12-20T10:00:00",
+      "git_commit": "a1b2c3d",
+      "seed": "1",
+      "dataset": "NavHard@v2",
+      "metrics": {
+        "success_rate": 0.72,
+        "collision_rate": 0.18
+      },
+      "owner": "alice",
+      "status": "ok",
+      "config": {
+        "lr": 0.001
+      },
+      "notes": "",
+      "line": 1
+    },
+    {
+      "run_id": "R2",
+      "date": "2026-12-20",
+      "git_commit": "dirty",
+      "seed": "none",
+      "dataset": "NavHard",
+      "metrics": {
+        "success_rate": 0.8
+      },
+      "owner": "",
+      "status": "ok",
+      "config": null,
+      "notes": "",
+      "line": 2
+    },
+    {
+      "run_id": "R2",
+      "date": "not-a-date",
+      "git_commit": "xyz",
+      "seed": "2",
+      "dataset": "NavHard@v2",
+      "metrics": {},
+      "owner": "bob",
+      "status": "failed",
+      "config": {
+        "lr": 0.001
+      },
+      "notes": "",
+      "line": 3
+    },
+    {
+      "run_id": "(row 4)",
+      "date": "2026-12-21",
+      "git_commit": "b2c3d4e",
+      "seed": "3",
+      "dataset": "NavEasy@v1",
+      "metrics": {
+        "success_rate": 0.75
+      },
+      "owner": "carol",
+      "status": "ok",
+      "config": {
+        "lr": 0.002
+      },
+      "notes": "",
+      "line": 4
+    }
+  ],
+  "issues": [
+    {
+      "severity": "ERROR",
+      "code": "MISSING_FIELD",
+      "run_id": "(row 4)",
+      "message": "run (row 4) is missing required field 'run_id'",
+      "hint": "Fill the field so the run can be traced."
+    },
+    {
+      "severity": "ERROR",
+      "code": "DUPLICATE_RUN_ID",
+      "run_id": "R2",
+      "message": "run_id 'R2' appears more than once (first at row 2)",
+      "hint": "Give every run a unique run_id."
+    },
+    {
+      "severity": "ERROR",
+      "code": "INVALID_METRICS",
+      "run_id": "R2",
+      "message": "run R2: metric 'success_rate' is not a finite number",
+      "hint": "Use a JSON object of metric name → finite number."
+    },
+    {
+      "severity": "WARN",
+      "code": "FAILED_RUN",
+      "run_id": "R2",
+      "message": "run R2 has failed status 'failed'",
+      "hint": "Keep it in the ledger but exclude it from aggregate results."
+    },
+    {
+      "severity": "WARN",
+      "code": "INVALID_DATE",
+      "run_id": "R2",
+      "message": "run R2 has an invalid ISO date: 'not-a-date'",
+      "hint": "Use ISO format such as 2026-12-27 or 2026-12-27T10:00:00."
+    },
+    {
+      "severity": "WARN",
+      "code": "MISSING_CONFIG",
+      "run_id": "R2",
+      "message": "run R2 has no config snapshot",
+      "hint": "Store the config/hyperparameters with the run."
+    },
+    {
+      "severity": "WARN",
+      "code": "NO_SEED",
+      "run_id": "R2",
+      "message": "run R2 has no usable random seed",
+      "hint": "Record the actual seed or mark the run as deterministic."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNVERIFIED_COMMIT",
+      "run_id": "R2",
+      "message": "run R2 has an unverified/dirty commit: 'dirty'",
+      "hint": "Record the full or short git SHA; commit or stash changes before the run."
+    },
+    {
+      "severity": "WARN",
+      "code": "UNVERIFIED_COMMIT",
+      "run_id": "R2",
+      "message": "run R2 has an unverified/dirty commit: 'xyz'",
+      "hint": "Record the full or short git SHA; commit or stash changes before the run."
+    },
+    {
+      "severity": "INFO",
+      "code": "MISSING_OWNER",
+      "run_id": "R2",
+      "message": "run R2 has no owner",
+      "hint": "Record who ran or owns the experiment."
+    },
+    {
+      "severity": "INFO",
+      "code": "NO_DATASET_VERSION",
+      "run_id": "R2",
+      "message": "dataset 'NavHard' has no '@version' suffix",
+      "hint": "Use name@version so dataset changes are traceable."
+    }
+  ],
+  "file": "runs.json"
+}
